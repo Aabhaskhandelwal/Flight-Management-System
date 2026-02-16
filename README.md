@@ -110,81 +110,80 @@ This ensures atomicity, consistency, isolation, and durability (ACID).
 
 ---
 
-# Future Project Structure (DBMS-Centric)
+# Future Project Structure
 
+```text
 flight-management-system/
+├── database/                          # CORE: Database design & logic
+│   ├── schema/
+│   │   ├── tables.sql                 # CREATE TABLE statements
+│   │   ├── constraints.sql            # PK, FK, CHECK constraints
+│   │   └── indexes.sql                # Indexes for optimization
+│   │
+│   ├── procedures/
+│   │   ├── booking_procedures.sql     # Stored procedures
+│   │   └── fare_functions.sql         # SQL / PL functions
+│   │
+│   ├── triggers/
+│   │   ├── booking_triggers.sql       # Seat & validation triggers
+│   │   └── audit_triggers.sql         # Optional logging triggers
+│   │
+│   ├── transactions/
+│   │   └── transaction_flow.sql       # COMMIT / ROLLBACK examples
+│   │
+│   ├── queries/
+│   │   ├── joins.sql                  # JOIN queries
+│   │   ├── analytics.sql              # GROUP BY / HAVING queries
+│   │   └── reports.sql                # Admin reports
+│   │
+│   ├── er-diagram/
+│   │   └── er-diagram.png
+│   │
+│   ├── normalization/
+│   │   └── normalization.md
+│   │
+│   └── README.md                      # Database documentation
 │
-├── database/ # CORE: Database design & logic
-│ ├── schema/
-│ │ ├── tables.sql # CREATE TABLE statements
-│ │ ├── constraints.sql # PK, FK, CHECK constraints
-│ │ ├── indexes.sql # Indexes for optimization
-│ │
-│ ├── procedures/
-│ │ ├── booking_procedures.sql # Stored procedures
-│ │ ├── fare_functions.sql # SQL / PL functions
-│ │
-│ ├── triggers/
-│ │ ├── booking_triggers.sql # Seat & validation triggers
-│ │ └── audit_triggers.sql # Optional logging triggers
-│ │
-│ ├── transactions/
-│ │ └── transaction_flow.sql # COMMIT / ROLLBACK examples
-│ │
-│ ├── queries/
-│ │ ├── joins.sql # JOIN queries
-│ │ ├── analytics.sql # GROUP BY / HAVING queries
-│ │ └── reports.sql # Admin reports
-│ │
-│ ├── er-diagram/
-│ │ └── er-diagram.png
-│ │
-│ ├── normalization/
-│ │ └── normalization.md
-│ │
-│ └── README.md # Database documentation
+├── backend/                           # Minimal backend (FastAPI + uv)
+│   ├── app/
+│   │   ├── main.py                    # FastAPI entry point
+│   │   ├── api/
+│   │   │   ├── flights.py             # CRUD APIs
+│   │   │   ├── passengers.py
+│   │   │   └── bookings.py
+│   │   │
+│   │   ├── db/
+│   │   │   ├── connection.py          # DB connection
+│   │   │   └── session.py
+│   │   │
+│   │   └── models/                    # Optional ORM models
+│   │
+│   ├── pyproject.toml                 # uv-managed dependencies
+│   ├── .python-version
+│   └── README.md
 │
-├── backend/ # Minimal backend (FastAPI + uv)
-│ ├── app/
-│ │ ├── main.py # FastAPI entry point
-│ │ ├── api/
-│ │ │ ├── flights.py # CRUD APIs
-│ │ │ ├── passengers.py
-│ │ │ └── bookings.py
-│ │ │
-│ │ ├── db/
-│ │ │ ├── connection.py # DB connection
-│ │ │ └── session.py
-│ │ │
-│ │ └── models/ # Optional ORM models
-│ │
-│ ├── pyproject.toml # uv-managed dependencies
-│ ├── .python-version
-│ └── README.md
+├── frontend/                          # Minimal frontend (Next.js)
+│   ├── app/
+│   │   ├── page.tsx                   # Home page
+│   │   ├── bookings/
+│   │   │   └── page.tsx               # Booking UI
+│   │   └── flights/
+│   │       └── page.tsx               # Flight listing
+│   │
+│   ├── public/
+│   ├── package.json
+│   ├── next.config.ts
+│   ├── tsconfig.json
+│   └── README.md
 │
-├── frontend/ # Minimal frontend (Next.js)
-│ ├── app/
-│ │ ├── page.tsx # Home page
-│ │ ├── bookings/
-│ │ │ └── page.tsx # Booking UI
-│ │ └── flights/
-│ │ └── page.tsx # Flight listing
-│ │
-│ ├── public/
-│ ├── package.json
-│ ├── next.config.ts
-│ ├── tsconfig.json
-│ └── README.md
+├── docs/                              # Project documentation
+│   ├── project-report.pdf
+│   ├── synopsis.pdf
+│   └── screenshots/
 │
-├── docs/ # Project documentation
-│ ├── project-report.pdf
-│ ├── synopsis.pdf
-│ └── screenshots/
-│
-├── README.md # Root project overview
+├── README.md                          # Root project overview
 └── .gitignore
-
----
+```
 
 ## Setup Instructions
 
