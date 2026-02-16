@@ -1,4 +1,4 @@
-# Flight Management System (DBMS-Centric Project)
+# Flight Management System (DBMS Project)
 
 ## Project Overview
 
@@ -7,7 +7,7 @@ The primary objective is to design, normalize, and implement a robust relational
 
 The backend (FastAPI using `uv`) and frontend (Next.js) are intentionally kept minimal and are used only as interface layers to interact with the database.
 
-This is not a full-stack–heavy project. The core focus is on database design, normalization, SQL, transactions, triggers, and integrity constraints.
+The core focus is on database design, normalization, SQL, transactions, triggers, and integrity constraints.
 
 ---
 
